@@ -1,0 +1,26 @@
+# Configuration for data cleaning rules
+rename_columns:
+  "Post Date": post_date
+  "Doc No": doc_no
+  "COMPANYNAME": company_name
+  "ItemCode": item_code
+  "Unit Price": unit_price
+  "Qty": qty
+  "Local Item Sales": local_item_sales
+  "Batch": batch
+
+numeric_constraints:
+  qty:
+    min: 0
+  unit_price:
+    min: 0
+
+categorical_mappings:
+  status:
+    OK: ["ok", "good", "valid"]
+    BAD: ["bad", "invalid"]
+
+impute:
+  numeric: median
+  categorical: mode
+  datetime: null
